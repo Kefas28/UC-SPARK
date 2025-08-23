@@ -60,7 +60,6 @@ Install dependencies:
 
 ```bash
 composer install
-npm install && npm run build
 ```
 
 Copy file environment:
@@ -97,54 +96,6 @@ Jalankan server:
 ```bash
 php artisan serve
 ```
-
----
-
-## 🔑 Authentication (Opsional)
-
-Jika menggunakan **Laravel Breeze/Jetstream/Fortify**, jalankan:
-
-```bash
-composer require laravel/breeze --dev
-php artisan breeze:install
-npm install && npm run dev
-php artisan migrate
-```
-
----
-
-## 🧪 Testing
-
-Jalankan unit test dengan:
-
-```bash
-php artisan test
-```
-
-atau
-
-```bash
-./vendor/bin/pest
-```
-
----
-
-## 📡 API Routes (Jika ada API)
-
-Cek daftar endpoint API:
-
-```bash
-php artisan route:list
-```
-
-Contoh request:
-
-```http
-GET /api/users
-POST /api/users
-```
-
----
 
 ## 🛠 Deployment
 
