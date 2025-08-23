@@ -1,0 +1,446 @@
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+/* Base Styles */
+* {
+    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f1fbff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Section Padding */
+.section-padding {
+    padding: 100px 0;
+}
+
+/* Color Variables */
+:root {
+    --primary: #0352A1;
+    --secondary: #FFC300;
+    --dark: #212529;
+    --light: #f8f9fa;
+}
+
+/* Navbar Styles */
+.logo-img {
+    height: 40px;
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .logo-img {
+        height: 30px;
+    }
+}
+
+.navbar-nav .nav-item {
+    position: relative;
+}
+
+.navbar-nav .nav-link {
+    padding: 10px 15px;
+    color: var(--primary);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.navbar-nav .nav-link.active {
+    font-weight: bold;
+    color: var(--primary) !important;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.dropdown-menu {
+    border-radius: 5px;
+    min-width: 200px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown-menu .dropdown-item {
+    padding: 10px 15px;
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu .dropdown-item.active,
+.dropdown-menu .dropdown-item:hover {
+    background: var(--secondary);
+    color: white !important;
+}
+
+.navbar-nav .login-btn {
+    background: var(--secondary);
+    color: black;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.navbar-nav .login-btn:hover {
+    background: #E0A800;
+    color: white;
+}
+
+/* Main Carousel Styles */
+.carousel {
+    position: relative;
+}
+
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.carousel-item {
+    position: relative;
+    display: none;
+    float: left;
+    width: 100%;
+    margin-right: -100%;
+    backface-visibility: hidden;
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-item img {
+    height: 800px; /* tinggi konsisten */
+    width: 100%;
+    object-fit: cover; /* biar rapi, proporsional, tapi ter-crop */
+}
+
+@media (max-width: 768px) {
+    .carousel-item img {
+        height: 500px; /* lebih kecil di mobile */
+        width: 100%;
+        object-fit: cover; /* biar rapi, proporsional, tapi ter-crop */
+    }
+}
+
+
+.carousel-item.active,
+.carousel-item-next,
+.carousel-item-prev {
+    display: block;
+}
+
+.carousel-item-next:not(.carousel-item-start),
+.active.carousel-item-end {
+    transform: translateX(100%);
+}
+
+.carousel-item-prev:not(.carousel-item-end),
+.active.carousel-item-start {
+    transform: translateX(-100%);
+}
+
+.carousel-item::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+    z-index: 1;
+}
+
+.carousel-caption {
+    z-index: 2;
+    bottom: 30%;
+    text-align: left;
+    padding: 20px;
+    left: 5%;
+    right: 50%;
+}
+
+.carousel-caption h5 {
+    font-size: 45px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 25px;
+    font-weight: 700;
+    color: white;
+}
+
+.carousel-indicators {
+    bottom: 20px;
+}
+
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 8px;
+    background-color: rgba(255,255,255,0.5);
+    border: none;
+}
+
+.carousel-indicators .active {
+    background-color: white;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 50px;
+    height: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Testimonial Section */
+.testimonial {
+    position: relative;
+}
+
+#testimonialCarousel {
+    padding: 15px 0 30px;
+}
+
+#testimonialCarousel .carousel-inner {
+    padding: 10px 0;
+}
+
+#testimonialCarousel .carousel-item::before {
+    content: none !important;
+    background: none !important;
+}
+
+#testimonialCarousel .card {
+    border-radius: 8px;
+    border: 1px solid #eee !important;
+    background: #fff;
+    height: 100%;
+    box-shadow: none !important; /* Pastikan shadow dihilangkan */
+}
+
+#testimonialCarousel .card-body {
+    padding: 1.5rem;
+}
+
+#testimonialCarousel .rounded-circle {
+    border: 2px solid var(--secondary);
+    object-fit: cover;
+    margin-bottom: 1rem !important;
+}
+
+#testimonialCarousel .rating {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem !important;
+}
+
+#testimonialCarousel .fst-italic {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 1.5rem !important;
+}
+
+#testimonialCarousel .testimonial-author h5 {
+    color: var(--primary);
+    font-size: 1rem;
+    margin-bottom: 0.25rem !important;
+}
+
+#testimonialCarousel .testimonial-author p {
+    font-size: 0.8rem;
+}
+
+/* Carousel Controls */
+#testimonialCarousel .carousel-control-prev,
+#testimonialCarousel .carousel-control-next {
+    width: 40px;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1;
+    background: none;
+}
+
+#testimonialCarousel .carousel-control-prev-icon,
+#testimonialCarousel .carousel-control-next-icon {
+    background-size: 60%;
+    filter: invert(30%);
+}
+
+#testimonialCarousel .carousel-control-prev {
+    left: -20px;
+}
+
+#testimonialCarousel .carousel-control-next {
+    right: -20px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+    #testimonialCarousel .card-body {
+        padding: 1.25rem;
+    }
+
+    #testimonialCarousel .rounded-circle {
+        width: 70px;
+        margin-bottom: 0.75rem !important;
+    }
+
+    #testimonialCarousel .fst-italic {
+        font-size: 0.9rem;
+        margin-bottom: 1rem !important;
+    }
+}
+
+@media (max-width: 767px) {
+    #testimonialCarousel {
+        padding: 10px 0 25px;
+    }
+
+    #testimonialCarousel .card-body {
+        padding: 1rem;
+    }
+
+    #testimonialCarousel .rounded-circle {
+        width: 60px;
+        margin-bottom: 0.5rem !important;
+    }
+
+    #testimonialCarousel .rating {
+        margin-bottom: 0.5rem !important;
+        font-size: 0.9rem;
+    }
+
+    #testimonialCarousel .fst-italic {
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem !important;
+        line-height: 1.6;
+    }
+
+    #testimonialCarousel .testimonial-author h5 {
+        font-size: 0.9rem;
+    }
+
+    #testimonialCarousel .testimonial-author p {
+        font-size: 0.75rem;
+    }
+
+    #testimonialCarousel .carousel-control-prev,
+    #testimonialCarousel .carousel-control-next {
+        display: none;
+    }
+}
+
+@media (max-width: 575px) {
+    #testimonialCarousel .card-body {
+        padding: 0.75rem;
+    }
+
+    .testimonial .section-padding {
+        padding: 50px 0;
+    }
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 1199px) {
+    .carousel-caption {
+        right: 40%;
+    }
+}
+
+@media (max-width: 991px) {
+    .carousel-caption {
+        right: 30%;
+        bottom: 20%;
+    }
+
+    .carousel-caption h5 {
+        font-size: 30px;
+    }
+
+    #testimonialCarousel .carousel-control-prev {
+        left: -20px;
+    }
+
+    #testimonialCarousel .carousel-control-next {
+        right: -20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .carousel-caption {
+        position: relative;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 20px;
+        text-align: center;
+        background: rgba(0,0,0,0.7);
+    }
+
+    .carousel-caption h5 {
+        font-size: 24px;
+        margin-top: 0;
+    }
+
+    .navbar-nav {
+        text-align: center;
+        padding-top: 15px;
+    }
+
+    #testimonialCarousel .carousel-control-prev,
+    #testimonialCarousel .carousel-control-next {
+        width: 30px;
+        height: 30px;
+    }
+
+    #testimonialCarousel .carousel-control-prev {
+        left: 0;
+    }
+
+    #testimonialCarousel .carousel-control-next {
+        right: 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .carousel-caption h5 {
+        font-size: 20px;
+    }
+
+    #testimonialCarousel .card-body {
+        padding: 20px;
+    }
+}
